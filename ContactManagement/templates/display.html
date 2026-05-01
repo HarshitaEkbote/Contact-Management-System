@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="panel panel-default">
+    <div class="panel-heading text-center">
+        <h3>View Contacts</h3>
+    </div>
+
+    <table class="table table-bordered table-hover table-striped text-center">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Address</th>
+                <th>Email</th>
+                <th>Phone Number</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for contact in contact_data %}
+            <tr>
+                <td>{{ contact.id }}</td>
+                <td>{{ contact.first_name }}</td>
+                <td>{{ contact.last_name }}</td>
+                <td>{{ contact.address }}</td>
+                <td>{{ contact.email }}</td>
+                <td>{{ contact.phone_number }}</td>
+
+                <td>
+                    <a href="{% url 'updatecontact' contact.id %}" class="btn btn-warning btn-sm">
+                        Update
+                    </a>
+                </td>
+
+                <td>
+                    <a href="{% url 'deletecontact' contact.id %}" class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+</div>
+
+{% endblock %}

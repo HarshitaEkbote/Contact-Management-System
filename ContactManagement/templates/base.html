@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Management</title>
+
+    {% load static %}
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+<!--    <link rel="stylesheet" href="{% static 'css/style.css' %}">-->
+</head>
+<body style="background-color:#f5f7fa;">
+
+<div class="container" style="margin-top:30px;">
+
+    <!-- Heading -->
+    <div class="text-center">
+        <h1 style="color:#2c3e50;">Contact Management System</h1>
+        <p style="color:gray;">Manage Your Contacts Easily</p>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="text-center" style="margin:25px 0;">
+        <a href="{% url 'displaycontact' %}" class="btn btn-primary">
+            View Contacts
+        </a>
+
+        <a href="{% url 'addcontact' %}" class="btn btn-success">
+            Add Contact
+        </a>
+    </div>
+
+    <hr>
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+</body>
+</html>
